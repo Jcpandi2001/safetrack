@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Create LR
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/createlr.css' %}">    
+{% endblock%}
+
+{% block content %}
+
+<h2>Create Lorry Receipt</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <table border="1" id="itemTable">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Weight</th>
+            <th>Rate</th>
+            <th>Charge</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+            </tbody>
+</table>
+<br>
+<button type="button" id="addItem">+ Add Item</button>
+<div class="shipment-summary">
+    <p>
+        <strong>Total Weight:</strong>
+        <span id="totalWeight">0</span> Kg
+    </p>
+    <p>
+        <strong>Total Charge:</strong>
+        ₹ <span id="totalCharge">0</span>
+    </p>
+</div>
+<button type="submit">Save LR</button>
+</form>
+{% endblock  %}
+{% block extra_js %}
+<script  src="{% static 'js/add_lritem.js' %}">    
+</script>
+{% endblock  %}

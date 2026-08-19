@@ -1,0 +1,96 @@
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #fdf6f0;
+            color: #5a5a5a;
+        }
+
+        h1 {
+            color: #8a7ca8;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #f0d9d9;
+        }
+
+        form {
+            background-color: #fffaf5;
+            padding: 15px;
+            border: 1px solid #f3e2e2;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #7a6a8a;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            padding: 5px;
+            margin-top: 5px;
+            border: 1px solid #d9c8e0;
+            border-radius: 4px;
+            width: 250px;
+            background-color: #fffefc;
+        }
+
+        textarea {
+            height: 60px;
+        }
+
+        button {
+            background-color: #b5d8d0;
+            color: #3f5c54;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #9fc9bf;
+        }
+
+        a {
+            margin-left: 10px;
+            text-decoration: none;
+            color: #a68bc2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fffaf5;
+            margin-top: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table, th, td {
+            border: 1px solid #f0e0e8;
+        }
+
+        th {
+            background-color: #f6d9e6;
+            color: #6b4a5a;
+            padding: 8px;
+            text-align: left;
+        }
+
+        td {
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fef2f5;
+        }
+
+        tr:hover {
+            background-color: #eaf4f0;
+        }

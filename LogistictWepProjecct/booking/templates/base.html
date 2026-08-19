@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            SafeTrack
+        {% endblock %}
+    </title>
+    <link rel="stylesheet"href="{% static 'css/base.css' %}">
+    {% block extra_css %}
+    {% endblock %}
+</head>
+<body>
+<header class="header">
+    <div class="logo">
+        <a href="{% url 'home' %}">SafeTrack</a>
+    </div>
+    <nav class="navbar">
+        <!-- HOME -->
+        <a href="{% url 'home' %}">Home</a>
+        <!-- ABOUT -->
+        <a href="About">About</a>
+        <!-- TRACK -->
+        <a href="{% url 'tracking' %}">Track</a>
+        <a href="{% url 'shipment_calculator' %}">Shipmentcalculator</a>
+         <a href="{% url 'quo' %}">Quotation</a>
+        {% if user.is_authenticated %}
+            {% if user.staff_profile %}
+                <div class="dropdown">
+                    <button class="dropbtn">Work<span>▾</span>
+                    </button>
+                    <div class="dropdown-content">
+                        <!-- BOOKING STAFF -->
+                        {% if user.staff_profile.role == "BOOKING" %}
+                            <a href="{% url 'create_lr' %}">Create LR</a>
+                            <a href="{% url 'update_tracking' %}">Update Tracking</a>
+                            <a href="{% url 'quotation_list' %}">QuotationResponse</a>
+                        <!-- DRIVER -->
+                        {% elif user.staff_profile.role == "DRIVER" %}
+                            <a href="{% url 'update_tracking' %}">Update Tracking</a>
+                        <!-- HUB MANAGER -->
+                        {% elif user.staff_profile.role == "HUB_MANAGER" %}
+                            <a href="{% url 'assign_shipment' %}">Assign Shipment</a>
+                            <a href="{% url 'hub_incoming' %}">Hub Incoming</a>
+                            <a href="{% url 'assign_delivery' %}">Assign Delivery</a>
+                        <!-- DELIVERY STAFF -->
+                        {% elif user.staff_profile.role == "DELIVERY" %}
+                            <a href="{% url 'delivery_worklist' %}">Delivery Worklist</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <div class="user-area">
+                <span class="username">
+                    {% if user.first_name %}
+                        {{ user.first_name }}
+                    {% else %}
+                        {{ user.username }}
+                    {% endif %}
+                </span>
+                <a href="{% url 'customer_logout' %}">Logout</a>
+            </div>
+        {% else %}
+            <a href="{% url 'customer_login' %}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <h3>
+                SafeTrack
+            </h3>
+            <p>
+                Reliable logistics tracking
+                and delivery management.
+            </p>
+        </div>
+        <div>
+            <h4>
+                Navigation
+            </h4>
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+            <a href="#">
+                About
+            </a>
+            <a href="#">
+                Track
+            </a>
+        </div>
+        <div>
+            <h4>
+                Account
+            </h4>
+            {% if user.is_authenticated %}
+                <a href="{% url 'customer_logout' %}">
+                    Logout
+                </a>
+            {% else %}
+                <a href="{% url 'customer_login' %}">
+                    Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 SafeTrack. All rights reserved.
+    </div>
+</footer>
+{% block extra_js %}
+{% endblock %}
+</body>
+</html>

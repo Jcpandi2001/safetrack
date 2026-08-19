@@ -1,0 +1,185 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #F1FAEE 0%, #A8DADC 100%);
+            color: #1D3557;
+            min-height: 100vh;
+        }
+
+        form {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 14px;
+            padding: 30px 35px;
+            box-shadow: 0 8px 20px rgba(29, 53, 87, 0.12);
+        }
+
+        h2 {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            text-align: center;
+            color: #1D3557;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Django form.as_p fields */
+        form > p {
+            margin: 0 0 16px 0;
+        }
+
+        form > p label {
+            display: block;
+            font-weight: 600;
+            color: #457B9D;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #A8DADC;
+            border-radius: 8px;
+            background-color: #F1FAEE;
+            font-size: 14px;
+            font-family: inherit;
+            color: #1D3557;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #457B9D;
+            box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.25);
+        }
+
+        /* Item table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        th {
+            background: linear-gradient(135deg, #457B9D, #1D3557);
+            color: #fff;
+            padding: 10px;
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            padding: 8px;
+            border-top: 1px solid #E9F5F5;
+            background-color: #fff;
+        }
+
+        tbody tr:nth-child(even) td {
+            background-color: #F1FAEE;
+        }
+
+        tbody tr:hover td {
+            background-color: #A8DADC;
+        }
+
+        td input,
+        td select {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #addItem {
+            background: linear-gradient(135deg, #A8DADC, #457B9D);
+            color: #fff;
+            padding: 9px 18px;
+            margin-top: 14px;
+            box-shadow: 0 4px 10px rgba(69, 123, 157, 0.35);
+        }
+
+        #addItem:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(69, 123, 157, 0.45);
+        }
+
+        .remove-item,
+        button.remove-item {
+            background-color: #ffd9dc;
+            color: #b02a37;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .remove-item:hover {
+            background-color: #ffc1c6;
+        }
+
+        /* Summary */
+        .shipment-summary {
+            background-color: #F1FAEE;
+            border: 1px solid #A8DADC;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        .shipment-summary p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .shipment-summary strong {
+            color: #1D3557;
+            min-width: 130px;
+            display: inline-block;
+        }
+
+        #totalWeight,
+        #totalCharge {
+            font-weight: 700;
+            color: #E63946;
+        }
+
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #E63946, #c5303c);
+            color: #fff;
+            padding: 14px;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.35);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(230, 57, 70, 0.45);
+        }

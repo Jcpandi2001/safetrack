@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Website with Login & Registration</title>
+        <link rel="stylesheet" href="{% static "css/shipment_cal.css" %}">
+        <meta name="viewport" content="width-device-width, initial-scale=1">
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    </head>
+    
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="home">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="background"></div>
+    <div class="container">
+        <div class="content">
+            <h2 class="logo">
+                <i class='bx bxl-firebase'></i>SafeTrack
+            </h2>
+            <div class="text-sci">
+                <h2>
+                    Welcome!<br>
+                    <span>To Our New Website.</span>
+                </h2>
+                <p>
+              p      Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Voluptatum, unde.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class='bx bxl-linkedin'></i></a>
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login/Register -->
+        <div class="logreg-box">
+             <div class="form-box login">
+                <form action="#">
+                    <h2>Calculator</h2>
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class='bx bxs-envelope'></i>
+                        </span>
+                        <input type="number" 
+                        id="weight"
+                         
+                        required>
+                        <label>Weight (kg)</label>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class='bx bxs-envelope'></i>
+                        </span>
+                        <input type="number" 
+                        id="width"
+                     
+                        required>
+                        <label>width (cm)</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class='bx bxs-envelope'></i>
+                        </span>
+                        <input type="number" 
+                        id="height"
+                        required>
+                        <label>Height (cm)</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="icon">
+                            <i class='bx bxs-envelope'></i>
+                        </span>
+                        <input type="number" 
+                        id="length"
+                        required>
+                        <label>Length (cm)</label>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox"
+                            id="insurance">
+                            Add Shipment insurance
+                        </label>
+                        
+                    </div>
+                    <div class="remember-forgot">
+                        <label>
+                            <input type="checkbox"
+                            id="handling">
+                            Fragile / Speccial Handling
+                        </label>
+                        
+                    </div>
+                    <div class="btn_groub">
+                        <button  class="btn" id="calculateBtn">
+                        Calculate
+                    </button>
+                     <button class="btn"type="reset">
+                            Reset
+                    </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Register -->
+            <div class="form-box register bill-box">
+
+                    <h2>Shipment Cost Summary</h2>
+
+                    <div class="bill-item">
+                        <span><i class='bx bx-package'></i> Weight Charge</span>
+                        <span id="weightCharge">₹0</span>
+                    </div>
+
+                    <div class="bill-item">
+                        <span><i class='bx bx-cube'></i> Volume Charge</span>
+                        <span id="volumeCharge">₹0</span>
+                    </div>
+
+                    <div class="bill-item">
+                        <span><i class='bx bx-shield'></i> Insurance</span>
+                        <span id="insuranceCharge">₹0</span>
+                    </div>
+
+                    <div class="bill-item">
+                        <span><i class='bx bx-box'></i> Handling Charge</span>
+                        <span id="handlingCharge">₹0</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="bill-total">
+                        <span>Total Cost</span>
+                        <span id="totalCost">₹0</span>
+                    </div>
+
+                    <button class="btn backBtn">
+                        Back
+                    </button>
+
+                </div>
+        </div>
+    </div>
+
+    <script src="{% static "js/shipmentcalculator.js" %}"></script>
+
+</body>
+</html>    

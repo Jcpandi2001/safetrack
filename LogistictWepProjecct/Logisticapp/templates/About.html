@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+About
+{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+    <div class="about-hero-inner">
+        <span class="eyebrow">About SafeTrack</span>
+        <h1>Every shipment is a promise.<br>We're built to keep it.</h1>
+        <p class="lede">
+            SafeTrack moves cargo between businesses, hubs, and homes —
+            tracked end to end, from the moment it's booked to the moment
+            it's signed for.
+        </p>
+    </div>
+
+    <!-- Signature element: manifest ticket -->
+    <div class="manifest">
+        <div class="manifest-stub">
+            <span class="manifest-label">SafeTrack Logistics</span>
+            <span class="manifest-code">MANIFEST&nbsp;/&nbsp;NO.&nbsp;2026-0001</span>
+        </div>
+        <div class="manifest-stats">
+            <div class="stat">
+                <span class="stat-num">12,400+</span>
+                <span class="stat-label">Shipments delivered</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">86</span>
+                <span class="stat-label">Cities connected</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">98.4%</span>
+                <span class="stat-label">On-time rate</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">24/7</span>
+                <span class="stat-label">Live tracking</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mission">
+    <div class="mission-inner">
+        <h2>What we're moving toward</h2>
+        <p>
+            Freight goes missing, sits at hubs, or arrives without warning
+            more often than it should. SafeTrack exists to close that gap —
+            every booking gets an LR number, every handoff gets a scan,
+            and every customer can see exactly where their shipment sits,
+            without calling anyone to ask.
+        </p>
+    </div>
+</section>
+
+<section class="process">
+    <h2>How your cargo moves</h2>
+    <div class="process-steps">
+        <div class="step">
+            <span class="step-num">01</span>
+            <h3>Booking</h3>
+            <p>Your shipment is logged at pickup, assigned an LR number, and weighed in.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">02</span>
+            <h3>Transit</h3>
+            <p>A driver and vehicle are assigned, and the shipment moves toward the destination hub.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">03</span>
+            <h3>Hub sorting</h3>
+            <p>Incoming cargo is scanned, sorted, and routed for final-mile delivery.</p>
+        </div>
+        <div class="step">
+            <span class="step-num">04</span>
+            <h3>Delivery</h3>
+            <p>The shipment reaches its receiver, and the tracking record closes out.</p>
+        </div>
+    </div>
+</section>
+
+<section class="values">
+    <h2>Why teams ship with us</h2>
+    <div class="values-grid">
+        <div class="value-card">
+            <h3>Full visibility</h3>
+            <p>Every LR number carries a live timeline — status, location, and vehicle, updated at every checkpoint.</p>
+        </div>
+        <div class="value-card">
+            <h3>Built for scale</h3>
+            <p>From a single parcel to enterprise freight, the same booking and tracking system handles it all.</p>
+        </div>
+        <div class="value-card">
+            <h3>Verified handoffs</h3>
+            <p>Every delivery closes with a verification code, so there's no ambiguity about what arrived, and when.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-cta">
+    <div class="about-cta-inner">
+        <h2>Have a shipment moving already?</h2>
+        <p>Track it live with your LR number.</p>
+        <a href="#" class="cta-button">Track a Shipment</a>
+    </div>
+</section>
+
+{% endblock %}

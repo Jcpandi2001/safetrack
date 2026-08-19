@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Track Shipment
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/trackshipment.css' %}">    
+{% endblock%}
+
+{% block content %}
+<h1>Track Your Shipment</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Search
+        </button>
+    </form>
+
+    {% if lr %}
+        <hr>
+        <h2>Shipment Details</h2>
+        <p>
+            <strong>LR Number:</strong>
+            {{ lr.lr_number }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ lr.status }}
+        </p>
+
+        <p>
+            <strong>Booking Date:</strong>
+            {{ lr.booking_date }}
+        </p>
+
+        <h3>Sender</h3>
+        <p>{{ lr.sender_name }}</p>
+        <p>{{ lr.sender_mobile }}</p>
+        <p>{{ lr.sender_address }}</p>
+
+        <h3>Receiver</h3>
+        <p>{{ lr.receiver_name }}</p>
+        <p>{{ lr.receiver_mobile }}</p>
+        <p>{{ lr.receiver_address }}</p>
+
+        <h3>Route</h3>
+        <p>
+            {{ lr.from_city }}→{{ lr.to_city }}
+        </p>
+
+    {% endif %}
+
+    {% if lr %}
+    <h3>Shipment Items</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Weight</th>
+                <th>Rate</th>
+                <th>Charge</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lr.items.all %}
+            <tr>
+                <td>
+                    {{ item.item_name.package_name }}
+                </td>
+                <td>
+                    {{ item.quantity }}
+                </td>
+                <td>
+                    {{ item.weight }}
+                </td>
+                <td>
+                    ₹{{ item.rate }}
+                </td>
+                <td>
+                    ₹{{ item.charge }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'shipment_timeline' lr.id %}">
+    <button type="button">
+        View Timeline
+    </button>
+
+{% endif %}
+</a>
+{% endblock  %}
+{% block extra_js %}
+
+{% endblock  %}

@@ -1,0 +1,453 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Hub Incoming Shipments
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/hubincoming.css' %}">    
+{% endblock%}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Incoming Shipments</h1>
+
+    <div class="hub-name">
+        Hub: {{ hub.name }}
+    </div>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- ======================================
+         FILTER
+    ======================================= -->
+
+    <div class="filter-box">
+
+        <form method="GET">
+
+            <div class="filter-field">
+
+                <label>
+                    LR Number
+                </label>
+
+                {{ filter_form.lr_number }}
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label>
+                    Status
+                </label>
+
+                {{ filter_form.status }}
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label>
+                    From Date
+                </label>
+
+                {{ filter_form.from_date }}
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label>
+                    To Date
+                </label>
+
+                {{ filter_form.to_date }}
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+                <button
+                    type="submit"
+                    class="btn btn-filter"
+                >
+                    Filter
+                </button>
+
+
+                <a
+                    href="{% url 'hub_incoming' %}"
+                    class="btn btn-clear"
+                >
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- ======================================
+         FILTERED SHIPMENTS
+    ======================================= -->
+
+    <div class="section">
+
+        <h2>
+            Incoming Shipments
+        </h2>
+
+        <div class="table-wrapper">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Select
+                            </th>
+
+                            <th>
+                                LR Number
+                            </th>
+
+                            <th>
+                                From
+                            </th>
+
+                            <th>
+                                To
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Booking Date
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for lr in shipments %}
+
+                            <tr>
+
+                                <td>
+
+                                    {% if lr.status == "Hub Arrival" %}
+
+                                        <input
+                                            type="checkbox"
+                                            name="selected_lrs"
+                                            value="{{ lr.id }}"
+                                        >
+
+                                    {% else %}
+
+                                        -
+                                        
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ lr.lr_number }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ lr.from_hub }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ lr.to_hub }}
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="status">
+
+                                        {{ lr.status }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ lr.booking_date }}
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="empty"
+                                >
+
+                                    No shipments found.
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- RECEIVE BUTTON -->
+
+                {% if shipments %}
+
+                    <div class="receive-box">
+
+                        <button
+                            type="submit"
+                            class="receive-button"
+                        >
+                            Receive Selected
+                        </button>
+
+                    </div>
+
+                {% endif %}
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         EXPECTED / NOT YET ARRIVED
+    ======================================= -->
+
+    <div class="section">
+
+        <h2>
+            Expected / Not Yet Reached Hub
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            LR Number
+                        </th>
+
+                        <th>
+                            From
+                        </th>
+
+                        <th>
+                            To
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for lr in expected_shipments %}
+
+                        <tr>
+
+                            <td>
+                                {{ lr.lr_number }}
+                            </td>
+
+                            <td>
+                                {{ lr.from_hub }}
+                            </td>
+
+                            <td>
+                                {{ lr.to_hub }}
+                            </td>
+
+                            <td>
+                                {{ lr.status }}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="empty"
+                            >
+
+                                No expected shipments.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         ARRIVED
+    ======================================= -->
+
+    <div class="section">
+
+        <h2>
+            Reached Hub
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            LR Number
+                        </th>
+
+                        <th>
+                            From
+                        </th>
+
+                        <th>
+                            To
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for lr in arrived_shipments %}
+
+                        <tr>
+
+                            <td>
+                                {{ lr.lr_number }}
+                            </td>
+
+                            <td>
+                                {{ lr.from_hub }}
+                            </td>
+
+                            <td>
+                                {{ lr.to_hub }}
+                            </td>
+
+                            <td>
+                                {{ lr.status }}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="empty"
+                            >
+
+                                No shipments have reached the hub.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock  %}
+{% block extra_js %}
+<script  src="{% static 'js/checkbox.js' %}">    
+</script>
+{% endblock  %}
+

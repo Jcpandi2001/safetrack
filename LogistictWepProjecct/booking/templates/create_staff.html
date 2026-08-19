@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Create Staff</title>
+
+</head>
+
+<body>
+
+    <h1>Create Staff Account</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Create Staff
+        </button>
+
+    </form>
+
+</body>
+
+</html>

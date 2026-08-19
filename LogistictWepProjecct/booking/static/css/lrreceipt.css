@@ -1,0 +1,162 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #EAF2EE 0%, #C7DBD2 100%);
+            color: #3E5C50;
+        }
+
+        .receipt {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 14px;
+            padding: 35px 40px;
+            box-shadow: 0 8px 24px rgba(101, 146, 135, 0.20);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3E5C50;
+            margin: 0 0 4px 0;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #659287;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+        }
+
+        h3 {
+            color: #fff;
+            background: linear-gradient(135deg, #659287, #3E5C50);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 25px 0 12px 0;
+        }
+
+        hr {
+            display: none;
+        }
+
+        p {
+            margin: 6px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        p strong {
+            color: #659287;
+            display: inline-block;
+            min-width: 140px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        th {
+            background: linear-gradient(135deg, #659287, #3E5C50);
+            color: #fff;
+            padding: 9px 8px;
+            font-size: 12px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            padding: 8px;
+            font-size: 13px;
+            border-top: 1px solid #E1EDE7;
+        }
+
+        tbody tr:nth-child(even) td {
+            background-color: #EAF2EE;
+        }
+
+        td[colspan="6"] {
+            text-align: center;
+            color: #7a7a7a;
+            padding: 16px;
+        }
+
+        .verification-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background-color: #EAF2EE;
+            border: 1px dashed #C7DBD2;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-top: 10px;
+        }
+
+        .verification-box p {
+            margin: 0;
+        }
+
+        .verification-box img {
+            border-radius: 6px;
+            border: 1px solid #C7DBD2;
+            padding: 4px;
+            background-color: #fff;
+        }
+
+        .print-btn-wrap {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #659287, #4d7267);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(101, 146, 135, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(101, 146, 135, 0.45);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .receipt {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .print-btn-wrap {
+                display: none;
+            }
+        }

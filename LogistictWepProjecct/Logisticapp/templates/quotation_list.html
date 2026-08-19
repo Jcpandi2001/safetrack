@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Quotations
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    .quotation-list-page {
+
+        min-height: calc(100vh - 80px);
+
+        padding: 40px;
+
+        background: #0f0f0f;
+
+        color: white;
+    }
+
+
+    .quotation-list-header {
+
+        max-width: 1400px;
+
+        margin: 0 auto 30px;
+    }
+
+
+    .quotation-list-header h1 {
+
+        margin-bottom: 8px;
+
+        font-size: 32px;
+    }
+
+
+    .quotation-list-header p {
+
+        color: #999;
+
+        font-size: 15px;
+    }
+
+
+    .quotation-table-container {
+
+        max-width: 1400px;
+
+        margin: auto;
+
+        background: #181818;
+
+        border: 1px solid #333;
+
+        border-radius: 15px;
+
+        overflow-x: auto;
+    }
+
+
+    .quotation-table {
+
+        width: 100%;
+
+        border-collapse: collapse;
+
+        min-width: 900px;
+    }
+
+
+    .quotation-table th {
+
+        padding: 16px;
+
+        text-align: left;
+
+        background: #222;
+
+        color: #aaa;
+
+        font-size: 14px;
+
+        white-space: nowrap;
+    }
+
+
+    .quotation-table td {
+
+        padding: 16px;
+
+        border-top: 1px solid #2d2d2d;
+
+        font-size: 14px;
+    }
+
+
+    .quotation-table tbody tr:hover {
+
+        background: #202020;
+    }
+
+
+    .quotation-number {
+
+        color: #359381;
+
+        font-weight: 700;
+    }
+
+
+    .status {
+
+        display: inline-block;
+
+        padding: 6px 12px;
+
+        border-radius: 20px;
+
+        font-size: 12px;
+
+        font-weight: 700;
+    }
+
+
+    .status-pending {
+
+        background: #4a3b15;
+
+        color: #ffd75e;
+    }
+
+
+    .status-quoted {
+
+        background: #123d35;
+
+        color: #55d6ba;
+    }
+
+
+    .status-accepted {
+
+        background: #163d1c;
+
+        color: #6ee77b;
+    }
+
+
+    .status-rejected {
+
+        background: #4a1919;
+
+        color: #ff7777;
+    }
+
+
+    .status-expired {
+
+        background: #333;
+
+        color: #aaa;
+    }
+
+
+    .action-btn {
+
+        display: inline-block;
+
+        padding: 8px 14px;
+
+        border-radius: 7px;
+
+        text-decoration: none;
+
+        background: #359381;
+
+        color: white;
+
+        font-size: 13px;
+
+        font-weight: 600;
+    }
+
+
+    .action-btn:hover {
+
+        background: #2c7d6f;
+    }
+
+
+    .view-btn {
+
+        background: #333;
+    }
+
+
+    .view-btn:hover {
+
+        background: #444;
+    }
+
+
+    .empty-message {
+
+        padding: 50px;
+
+        text-align: center;
+
+        color: #888;
+    }
+
+
+    @media (max-width: 700px) {
+
+        .quotation-list-page {
+
+            padding: 20px 10px;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="quotation-list-page">
+
+
+    <!-- Header -->
+
+    <div class="quotation-list-header">
+
+        <h1>
+            Quotation Management
+        </h1>
+
+        <p>
+            Review customer quotation requests and prepare responses.
+        </p>
+
+    </div>
+
+
+
+    <!-- Table -->
+
+    <div class="quotation-table-container">
+
+        {% if quotations %}
+
+        <table class="quotation-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Quotation No.
+                    </th>
+
+                    <th>
+                        Customer
+                    </th>
+
+                    <th>
+                        Company
+                    </th>
+
+                    <th>
+                        Pickup
+                    </th>
+
+                    <th>
+                        Delivery
+                    </th>
+
+                    <th>
+                        Transport
+                    </th>
+
+                    <th>
+                        Pickup Date
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Created
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for quotation in quotations %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="quotation-number">
+
+                            {{ quotation.quotation_number }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.customer_name }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.company_name|default:"-" }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.pickup_city }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.delivery_city }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.transport_mode }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.pickup_date }}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if quotation.status == "Pending" %}
+
+                            <span class="status status-pending">
+                                Pending
+                            </span>
+
+                        {% elif quotation.status == "Quoted" %}
+
+                            <span class="status status-quoted">
+                                Quoted
+                            </span>
+
+                        {% elif quotation.status == "Accepted" %}
+
+                            <span class="status status-accepted">
+                                Accepted
+                            </span>
+
+                        {% elif quotation.status == "Rejected" %}
+
+                            <span class="status status-rejected">
+                                Rejected
+                            </span>
+
+                        {% elif quotation.status == "Expired" %}
+
+                            <span class="status status-expired">
+                                Expired
+                            </span>
+
+                        {% else %}
+
+                            <span class="status">
+                                {{ quotation.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ quotation.created_at|date:"d M Y H:i" }}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if quotation.status == "Pending" %}
+
+                            <a
+                                href="{% url 'quotation_response' quotation.id %}"
+                                class="action-btn"
+                            >
+                                Respond
+                            </a>
+
+                        {% elif quotation.status == "Quoted" %}
+
+                            <a
+                                href="{% url 'quotation_response' quotation.id %}"
+                                class="action-btn"
+                            >
+                                View / Edit
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="{% url 'quotation_response' quotation.id %}"
+                                class="action-btn view-btn"
+                            >
+                                View
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <h3>
+                    No quotations found
+                </h3>
+
+                <p>
+                    Customer quotation requests will appear here.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

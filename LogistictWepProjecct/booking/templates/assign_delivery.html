@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Assign Delivery Staff
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/assigndelivery.css' %}">    
+{% endblock%}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>
+            Assign Delivery Staff
+        </h1>
+        <div class="hub-name">
+            Hub:
+            <strong>
+                {{ hub.name }}
+            </strong>
+        </div>
+    </div>
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+    <div class="filter-box">
+        <h2>
+            Filter Shipments
+        </h2>
+        <formmethod="GET" class="filter-form">
+            <div class="filter-field">
+                <label>
+                    LR Number
+                </label>
+                {{ filter_form.lr_number }}
+            </div>
+            <div class="filter-field">
+                <label>
+                    Status
+                </label>
+                {{ filter_form.status }}
+            </div>
+            <div class="filter-field">
+                <label>
+                    From Date
+                </label>
+                {{ filter_form.from_date }}
+            </div>
+            <div class="filter-field">
+                <label>
+                    To Date
+                </label>
+                {{ filter_form.to_date }}
+            </div>
+            <div class="filter-buttons">
+                <button type="submit" class="btn btn-filter">
+                    Filter
+                </button>
+                <a href="{% url 'assign_delivery' %}" class="btn btn-clear">
+                    Clear
+                </a>
+            </div>
+        </form>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="assign-box">
+            <h2>
+                Delivery Assignment
+            </h2>
+            <div class="assign-controls">
+                <div class="control-group">
+                    <label for="delivery_person">
+                        Delivery Person
+                    </label>
+                    <select name="delivery_person" id="delivery_person" required >
+                        <option value="">
+                            Select Delivery Person
+                        </option>
+
+                        {% for person in delivery_staff %}
+                            <option value="{{ person.id }}">
+                                {{ person.user.username }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button
+                    type="submit"
+                    class="assign-button"
+                >
+                    Assign Selected
+                </button>
+            </div>
+            <div class="note">
+                Only shipments with status
+                <strong>Received</strong>
+                can be assigned to a delivery person.
+            </div>
+        </div>
+        <div class="table-box">
+            <div class="table-header">
+                <h2>
+                    Shipments
+                </h2>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            <input
+                                type="checkbox"
+                                id="selectAll"
+                            >
+                        </th>
+                        <th>
+                            LR Number
+                        </th>
+                        <th>
+                            From
+                        </th>
+
+                        <th>
+                            To
+                        </th>
+                        <th>
+                            Status
+                        </th>
+                        <th>
+                            Booking Date
+                        </th>
+                        <th>
+                            Current Delivery Staff
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for lr in shipments %}
+                        <tr>
+                            <td>
+                                {% if lr.status == "Received" %}
+                                    <input
+                                        type="checkbox"
+                                        name="selected_lrs"
+                                        value="{{ lr.id }}"
+                                        class="shipment-checkbox"
+                                    >
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>
+                                    {{ lr.lr_number }}
+                                </strong>
+                            </td>
+                            <td>
+                                {{ lr.from_hub }}
+                            </td>
+                            <td>
+                                {{ lr.to_hub }}
+                            </td>
+                            <td>
+                                {% if lr.status == "Received" %}
+                                    <span class="status status-received">
+                                        {{ lr.status }}
+                                    </span>
+                                {% else %}
+                                    <span class="status status-other">
+                                        {{ lr.status }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ lr.booking_date }}
+                            </td>
+                            <td>
+                                {% if lr.delivery_staff %}
+                                    {{ lr.delivery_staff.user.username }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7" class="empty">
+                                No shipments found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+</div>
+{% endblock  %}
+
+{% block extra_js %}
+<script  src="{% static 'js/checkbox.js' %}">    
+</script>
+{% endblock  %}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Driver</title>
+</head>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Assign Driver
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/assignshipment.css' %}">    
+{% endblock%}
+
+{% block content %}
+<form method="GET">
+    {{ filter_form.as_p }}
+    <button type="submit">
+        Filter
+    </button>
+    <a href="{% url 'assign_shipment' %}">
+        Clear
+    </a>
+</form>
+    <h1>
+        {{ hub.hub_name }}
+    </h1>
+    <h2>
+        Assign Driver
+    </h2>
+    {% if error %}
+        <p style="color: red;">
+            {{ error }}
+        </p>
+    {% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <!-- ========================= -->
+        <!-- PACKED SHIPMENTS -->
+        <!-- ========================= -->
+        <h3>
+            Packed Shipments
+        </h3>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>
+                        <input
+                            type="checkbox"
+                            id="selectAll"
+                        >
+                    </th>
+                    <th>LR Number</th>
+                    <th>From Hub</th>
+                    <th>To Hub</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lr in shipments %}
+                <tr>
+                    <td>
+                        <input
+                            type="checkbox"
+                            name="selected_lrs"
+                            value="{{ lr.id }}"
+                            class="lr-checkbox"
+                        >
+                    </td>
+                    <td>
+                        {{ lr.lr_number }}
+                    </td>
+                    <td>
+                        {{ lr.from_hub }}
+                    </td>
+                    <td>
+                        {{ lr.to_hub }}
+                    </td>
+                    <td>
+                        {{ lr.status }}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        No packed shipments available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
+        <!-- ========================= -->
+        <!-- DRIVER -->
+        <!-- ========================= -->
+        <label>
+            Driver:
+        </label>
+        <select
+            name="driver"
+            required
+        >
+            <option value="">
+                -- Select Driver --
+            </option>
+            {% for driver in drivers %}
+                <option value="{{ driver.id }}">
+                    {{ driver.user.username }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <!-- ========================= -->
+        <!-- VEHICLE -->
+        <!-- ========================= -->
+        <label>
+            Vehicle Number:
+        </label>
+        <input
+            type="text"
+            name="vehicle_number"
+            placeholder="Example: TN58AB1234"
+            required
+        >
+        <br><br>
+        <!-- ========================= -->
+        <!-- SUBMIT -->
+        <!-- ========================= -->
+        <button type="submit">
+            Assign Selected
+        </button>
+    </form>
+{% endblock  %}
+{% block extra_js %}
+<script  src="{% static 'js/checkboxes.js' %}">    
+</script>
+{% endblock  %}

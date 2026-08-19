@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Shipment Timeline
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/shipmenttimeline.css' %}">    
+{% endblock%}
+
+{% block content %}
+<div class="page">
+
+    <div class="header-card">
+        <h1>Shipment Timeline</h1>
+        <h2>LR Number: {{ lr.lr_number }}</h2>
+
+        <div class="route-line">
+            <span>{{ lr.from_hub }}</span>
+            <span class="arrow">&#8594;</span>
+            <span>{{ lr.to_hub }}</span>
+        </div>
+
+        <div class="current-status">
+            Current Status:
+            <strong>{{ lr.status }}</strong>
+        </div>
+    </div>
+
+    <div class="timeline">
+        {% for tracking in tracking_history %}
+            <div class="timeline-item">
+                <h3>{{ tracking.status }}</h3>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ tracking.location }}
+                </p>
+
+                <p>
+                    <strong>Transport:</strong>
+                    {{ tracking.transport_mode }}
+                </p>
+
+                <p>
+                    <strong>Vehicle:</strong>
+                    {{ tracking.vehicle_number }}
+                </p>
+
+                <p>
+                    <strong>Remarks:</strong>
+                    {{ tracking.remarks }}
+                </p>
+
+                <p class="event-time">
+                    Time: {{ tracking.event_time }}
+                </p>
+            </div>
+        {% empty %}
+            <div class="no-history">
+                No tracking history available.
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock  %}
+{% block extra_js %}
+
+{% endblock  %}

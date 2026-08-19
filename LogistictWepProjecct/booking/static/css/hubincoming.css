@@ -1,0 +1,187 @@
+* {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: #f4f6f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .hub-name {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* -------------------------
+           FILTER
+        ------------------------- */
+
+        .filter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .filter-box form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-field label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .filter-field input,
+        .filter-field select {
+            min-width: 180px;
+            height: 40px;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+            color: #222;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            height: 40px;
+            padding: 0 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-filter {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-clear {
+            background: #e5e7eb;
+            color: #222;
+        }
+
+        /* -------------------------
+           SECTION
+        ------------------------- */
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        /* -------------------------
+           TABLE
+        ------------------------- */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f3f5;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        /* -------------------------
+           STATUS
+        ------------------------- */
+
+        .status {
+            font-weight: 600;
+        }
+
+        /* -------------------------
+           RECEIVE FORM
+        ------------------------- */
+
+        .receive-box {
+            margin-top: 20px;
+        }
+
+        .receive-button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .receive-button:hover {
+            background: #15803d;
+        }
+
+        /* -------------------------
+           EMPTY
+        ------------------------- */
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        /* -------------------------
+           ERROR
+        ------------------------- */
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }

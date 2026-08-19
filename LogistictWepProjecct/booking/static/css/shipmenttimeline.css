@@ -1,0 +1,172 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: #0d0d0d;
+            color: #e8e8e8;
+        }
+
+        .page {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background-color: #1a1a1a;
+            border: 1px solid #ff6b35;
+            border-radius: 14px;
+            padding: 28px 32px;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.15);
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff8c42;
+            margin: 0 0 4px 0;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff6b35;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0 0 18px 0;
+        }
+
+        .header-card p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .header-card p strong {
+            color: #ff8c42;
+        }
+
+        .route-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 14px 0;
+            color: #e8e8e8;
+        }
+
+        .route-line span.arrow {
+            color: #ff3b1d;
+        }
+
+        .current-status {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .current-status strong {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff3b1d, #ff8c42);
+            color: #0d0d0d;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        hr {
+            display: none;
+        }
+
+        /* Vertical timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 3px;
+            background: linear-gradient(#ff3b1d, #ff8c42);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background-color: #1a1a1a;
+            border: 1px solid #3a2a20;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.10);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: 22px;
+            width: 16px;
+            height: 16px;
+            background-color: #ff6b35;
+            border: 3px solid #0d0d0d;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #ff6b35, 0 0 10px rgba(255, 107, 53, 0.6);
+        }
+
+        .timeline-item h3 {
+            margin: 0 0 10px 0;
+            color: #0d0d0d;
+            background: linear-gradient(135deg, #ff3b1d, #ff8c42);
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .timeline-item p {
+            margin: 5px 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .timeline-item p strong {
+            color: #ff8c42;
+            display: inline-block;
+            min-width: 90px;
+        }
+
+        .timeline-item .event-time {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #3a2a20;
+            font-size: 12.5px;
+            color: #8a7a70;
+        }
+
+        .no-history {
+            background-color: #1a1a1a;
+            border: 1px solid #3a2a20;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: #8a7a70;
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.10);
+        }

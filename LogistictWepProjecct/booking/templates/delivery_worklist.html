@@ -1,0 +1,483 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+DeliveryWorkList
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/deliveryworklist.css' %}">    
+{% endblock%}
+
+{% block content %}
+<div class="container">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="page-header">
+
+        <h1>
+            Delivery Worklist
+        </h1>
+
+        <p>
+            View and update your assigned shipments
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         FILTER
+    ========================= -->
+
+    <div class="filter-box">
+
+        <h2>
+            Filter Shipments
+        </h2>
+
+
+        <form
+            method="GET"
+            class="filter-form"
+        >
+
+            <div class="filter-field">
+
+                <label>
+                    LR Number
+                </label>
+
+                {{ filter_form.lr_number }}
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label>
+                    Status
+                </label>
+
+                {{ filter_form.status }}
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label>
+                    From Date
+                </label>
+
+                {{ filter_form.from_date }}
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label>
+                    To Date
+                </label>
+
+                {{ filter_form.to_date }}
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+                <button
+                    type="submit"
+                    class="btn btn-filter"
+                >
+                    Filter
+                </button>
+
+
+                <a
+                    href="{% url 'delivery_worklist' %}"
+                    class="btn btn-clear"
+                >
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <div class="note">
+
+            Only shipments with
+            <strong>Out for Delivery</strong>
+            status can be delivered.
+
+            OTP verification is required before
+            the shipment becomes Delivered.
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         SHIPMENT TABLE
+    ========================= -->
+
+    <div class="table-box">
+
+
+        <div class="table-header">
+
+            <h2>
+                My Shipments
+            </h2>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+
+                            <input
+                                type="checkbox"
+                                id="selectAll"
+                            >
+
+                        </th>
+
+
+                        <th>
+                            LR Number
+                        </th>
+
+
+                        <th>
+                            From
+                        </th>
+
+
+                        <th>
+                            To
+                        </th>
+
+
+                        <th>
+                            Status
+                        </th>
+
+
+                        <th>
+                            Booking Date
+                        </th>
+
+
+                        <th>
+                            Vehicle
+                        </th>
+
+
+                        <th>
+                            OTP
+                        </th>
+
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for lr in shipments %}
+
+
+                        <tr>
+
+
+                            <!-- CHECKBOX -->
+
+                            <td>
+
+                                {% if lr.status == "Out for Delivery" %}
+
+                                    <input
+                                        type="checkbox"
+                                        name="selected_lrs"
+                                        value="{{ lr.id }}"
+                                        class="shipment-checkbox"
+                                    >
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- LR NUMBER -->
+
+                            <td>
+
+                                <strong>
+                                    {{ lr.lr_number }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- FROM -->
+
+                            <td>
+
+                                {{ lr.from_hub }}
+
+                            </td>
+
+
+                            <!-- TO -->
+
+                            <td>
+
+                                {{ lr.to_hub }}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if lr.status == "Out for Delivery" %}
+
+                                    <span class="status status-out">
+
+                                        Out for Delivery
+
+                                    </span>
+
+
+                                {% elif lr.status == "Delivered" %}
+
+                                    <span class="status status-delivered">
+
+                                        Delivered
+
+                                    </span>
+
+
+                                {% else %}
+
+                                    <span class="status status-other">
+
+                                        {{ lr.status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- BOOKING DATE -->
+
+                            <td>
+
+                                {{ lr.booking_date }}
+
+                            </td>
+
+
+                            <!-- VEHICLE -->
+
+                            <td>
+
+                                {{ lr.vehicle_number|default:"-" }}
+
+                            </td>
+
+
+                            <!-- OTP -->
+
+                            <td>
+
+                                {% if lr.status == "Out for Delivery" %}
+
+                                    <div class="otp-area">
+
+                                        <div class="otp-row">
+
+                                            <input
+                                                type="text"
+                                                name="otp_{{ lr.id }}"
+                                                maxlength="6"
+                                                inputmode="numeric"
+                                                placeholder="Enter OTP"
+                                                class="otp-input"
+                                            >
+
+                                        </div>
+
+                                        <div class="otp-message">
+
+                                            Enter the customer's OTP.
+
+                                        </div>
+
+                                    </div>
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                {% if lr.status == "Out for Delivery" %}
+
+                                    <div class="otp-area">
+
+
+                                        <!-- GENERATE OTP -->
+
+                                        <button
+                                            type="submit"
+                                            name="generate_otp"
+                                            value="{{ lr.id }}"
+                                            class="generate-btn"
+                                        >
+
+                                            Generate OTP
+
+                                        </button>
+
+
+                                        <!-- VERIFY OTP -->
+
+                                        <button
+                                            type="submit"
+                                            name="verify_otp"
+                                            value="{{ lr.id }}"
+                                            class="verify-btn"
+                                        >
+
+                                            Verify OTP
+
+                                        </button>
+
+
+                                    </div>
+
+
+                                {% elif lr.status == "Delivered" %}
+
+                                    <span class="status-delivered">
+
+                                        Completed
+
+                                    </span>
+
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% empty %}
+
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                class="empty"
+                            >
+
+                                No shipments found.
+
+                            </td>
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            <!-- =========================
+                 BULK ACTION
+            ========================= -->
+
+            {% if shipments %}
+
+                <div class="bulk-action">
+
+                    <button
+                        type="submit"
+                        class="bulk-deliver-btn"
+                    >
+
+                        Verify Selected
+
+                    </button>
+
+                </div>
+
+            {% endif %}
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+{% endblock  %}
+{% block extra_js %}
+<script  src="{% static 'js/checkbox.js' %}">    
+</script>
+{% endblock  %}

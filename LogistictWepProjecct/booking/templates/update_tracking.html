@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Shipment Worklist
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/updatetracking.css' %}">    
+{% endblock%}
+
+{% block content %}
+<form method="GET">
+
+    {{ filter_form.as_p }}
+
+    <button type="submit">
+        Filter
+    </button>
+
+    <a href="{% url 'update_tracking' %}">
+        Clear
+    </a>
+
+</form>
+    <hr>
+    <h1>Shipment Worklist</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label>
+            <input type="checkbox" id="selectAll">Select All
+        </label>
+        <br><br>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>LR Number</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for lr in shipments %}
+                <tr>
+                    <td>
+                        <input type="checkbox" class="lr-checkbox" name="selected_lrs" value="{{ lr.id }}">
+                    </td>
+                    <td>
+                        {{ lr.lr_number }}
+                    </td>
+                    <td>
+                        {{ lr.sender_name }}
+                    </td>
+                    <td>
+                        {{ lr.receiver_name }}
+                    </td>
+                    <td>
+                        {{ lr.from_city }}
+                    </td>
+                    <td>
+                        {{ lr.to_city }}
+                    </td>
+                    <td>
+                        {{ lr.status }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
+        <!-- NEW STATUS -->
+        <label>New Status:</label>
+        <select name="status" required>
+            <option value="">Select Status</option>
+            {% for status in allowed_statuses %}
+                <option value="{{ status }}">{{ status }}</option>
+            {% endfor %}
+
+        </select>
+        <br><br>
+        <label>Location:</label>
+        <input type="text" name="location">
+        <br><br>
+        <label>Transport:</label>
+        <input type="text" name="transport_mode">
+        <br><br>
+        <label> Vehicle Number:</label>
+        <input type="text" name="vehicle_number">
+        <br><br>
+        <label>Remarks:</label>
+        <textarea name="remarks"></textarea>
+        <br><br>
+        <button type="submit">UPDATE SELECTED</button>
+    </form>
+
+{% endblock  %}
+{% block extra_js %}
+<script  src="{% static 'js/checkboxes.js' %}">    
+</script>
+{% endblock  %}

@@ -1,0 +1,548 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --bg: #0f0f0f;
+    --fg: #ffffff;
+    --card-1: #b2b2b2;
+    --card-2: #ce2017;
+    --card-3: #2f2f2f;
+}
+/* =========================================================
+   HOME MAIN AREA
+========================================================= */
+.site-main {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--fg);
+}
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+.site-main h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1;
+}
+.site-main p {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+}
+/* =========================================================
+   IMAGES
+   Don't use global img width/height because base.html
+   also contains the logo.
+========================================================= */
+.site-main img {
+    max-width: 100%;
+}
+/* =========================================================
+   COMMON SECTION
+========================================================= */
+.site-main section {
+    position: relative;
+    width: 100%;
+    padding: 2rem;
+    background-color: var(--bg);
+    color: var(--fg);
+}
+/* =========================================================
+   INTRO
+========================================================= */
+.intro {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.intro h1 {
+    width: 30%;
+    margin: 0 auto;
+}
+/* =========================================================
+   STICKY SECTION
+========================================================= */
+.sticky-section {
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+    padding: 0;
+}
+.sticky {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* =========================================================
+   STICKY HEADER
+========================================================= */
+.sticky-header {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    z-index: 5;
+}
+.sticky-header h1 {
+    font-size: 60px;
+    position: relative;
+    text-align: center;
+    will-change: transform, opacity;
+    transform: translateY(40px);
+    opacity: 0;
+}
+/* =========================================================
+   CARD CONTAINER
+========================================================= */
+.card-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    perspective: 1000px;
+    transform: translateY(40px);
+    will-change: width;
+}
+/* =========================================================
+   CARD
+========================================================= */
+.card {
+    position: relative;
+    flex: 1;
+    aspect-ratio: 5 / 7;
+    transform-style: preserve-3d;
+    transform-origin: top;
+}
+/* First card */
+#card-1 {
+    border-radius: 20px 0 0 20px;
+}
+/* Third card */
+#card-3 {
+    border-radius: 0 20px 20px 0;
+}
+/* =========================================================
+   CARD FRONT / BACK
+========================================================= */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: inherit;
+    overflow: hidden;
+}
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.card-back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: justify;
+    transform: rotateY(180deg);
+    padding: 2rem;
+}
+.card-back span {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    opacity: 0.4;
+}
+
+
+/* =========================================================
+   CARD BACK COLORS
+========================================================= */
+#card-1 .card-back {
+    background-color: var(--card-1);
+    color: var(--bg);
+}
+#card-2 .card-back {
+    background-color: var(--card-2);
+    color: var(--fg);
+}
+#card-3 .card-back {
+    background-color: var(--card-3);
+    color: var(--fg);
+}
+/* =========================================================
+   SERVICE SECTION
+========================================================= */
+.site-main > section:nth-of-type(3) {
+    min-height: 100vh;
+    height: auto;
+}
+/* =========================================================
+   SERVICE CARD CONTAINER
+========================================================= */
+.ser_card_contain {
+    min-height: 90%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 500px;
+    padding: 40px;
+    justify-content: center;
+    align-items: center;
+    place-content: center;
+    margin: 20px;
+}
+/* =========================================================
+   SERVICE CARD
+========================================================= */
+.ser_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 70%;
+    gap: 1rem;
+}
+.ser_card h1 {
+    font-size: 1.5em;
+}
+.ser_card p {
+    font-size: 1.5em;
+    line-height: 1em;
+    text-align: justify;
+    padding: 10px;
+}
+/* =========================================================
+   SERVICE CARD 1
+========================================================= */
+#card1 {
+    border-left: solid 2px white;
+    border-bottom: solid 2px white;
+    border-right: solid 2px white;
+}
+#card1::before {
+    content: "";
+    height: 20px;
+    width: 50%;
+    background: red;
+    position: absolute;
+    bottom: -10px;
+    left: 100px;
+}
+/* =========================================================
+   SERVICE CARD 2
+========================================================= */
+#card2 {
+    border-top: solid 2px white;
+    border-right: solid 2px white;
+}
+#card2::before {
+    content: "";
+    height: 20px;
+    width: 50%;
+    background: red;
+    position: absolute;
+    top: -10px;
+    left: 100px;
+}
+/* =========================================================
+   SERVICE CARD 3
+========================================================= */
+#card3 {
+    border-bottom: solid 2px white;
+    border-right: solid 2px white;
+}
+#card3::before {
+    content: "";
+    height: 20px;
+    width: 50%;
+    background: red;
+    position: absolute;
+    bottom: -10px;
+    left: 100px;
+}
+/* =========================================================
+   TRACKING SECTION
+========================================================= */
+.tracking {
+    min-height: 100vh;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    align-items: center;
+}
+/* =========================================================
+   TRACK IMAGE
+========================================================= */
+.track_img {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.track_img::after {
+    position: absolute;
+    content: "";
+    width: 50%;
+    height: 50%;
+    background: orangered;
+    top: 50%;
+    left: 50%;
+    transform: translate(-45%, -45%);
+    z-index: 0;
+}
+.track_img img {
+    height: 50%;
+    width: 50%;
+    background: #0f0f0f;
+    object-fit: contain;
+    position: relative;
+    border: solid 2px white;
+    z-index: 1;
+}
+/* =========================================================
+   TRACKING TEXT
+========================================================= */
+.tracking .track_para {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.track_para h1 {
+    text-align: center;
+}
+.track_para p {
+    text-align: justify;
+}
+/* =========================================================
+   TRACK BUTTON
+========================================================= */
+.track_para button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+/* =========================================================
+   QUOTATION
+========================================================= */
+.Quotation {
+    min-height: 100vh;
+    height: auto;
+    display: grid;
+    padding: 10px;
+}
+.Quotation .quo_para {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.quo_para h1 {
+    text-align: center;
+}
+.quo_para p {
+    text-align: justify;
+}
+.quo_para button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+/* =========================================================
+   MOBILE / TABLET
+========================================================= */
+@media (max-width: 1000px) {
+    .site-main h1 {
+        font-size: 3rem;
+    }
+    .intro {
+        min-height: calc(100vh - 70px);
+        padding: 4rem 2rem;
+    }
+    .intro h1 {
+        width: 100%;
+    }
+    /* =========================
+       STICKY
+    ========================= */
+    .sticky {
+        min-height: auto;
+        height: max-content;
+        padding: 4rem 2rem;
+        flex-direction: column;
+    }
+    .sticky-header {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        margin-bottom: 4rem;
+        width: 100%;
+    }
+    .sticky-header h1 {
+        opacity: 1;
+        transform: none;
+        font-size: 3rem;
+    }
+    /* =========================
+       CARDS
+    ========================= */
+    .card-container {
+        width: 100%;
+        flex-direction: column;
+        gap: 2rem;
+        transform: none;
+    }
+    .card {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        border-radius: 20px !important;
+    }
+    #card-1,
+    #card-2,
+    #card-3,
+    .card-back {
+        transform: none;
+    }
+    /* =========================
+       SERVICES
+    ========================= */
+    .ser_card_contain {
+        height: auto;
+        min-height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 40px;
+        padding: 20px;
+        margin: 0;
+    }
+    .ser_card {
+        height: 400px;
+        width: 100%;
+        max-width: 500px;
+        margin: auto;
+    }
+    #card1::before,
+    #card2::before,
+    #card3::before {
+        left: 25%;
+    }
+    /* =========================
+       TRACKING
+    ========================= */
+    .tracking {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+        padding: 4rem 2rem;
+    }
+    .track_img {
+        min-height: 400px;
+    }
+    .track_img img {
+        width: 60%;
+        height: 60%;
+    }
+    .tracking .track_para {
+        padding: 20px 0;
+    }
+    /* =========================
+       QUOTATION
+    ========================= */
+    .Quotation {
+        min-height: auto;
+        padding: 4rem 2rem;
+    }
+    .Quotation .quo_para {
+        padding: 20px 0;
+    }
+}
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+@media (max-width: 600px) {
+    .site-main {
+        overflow-x: hidden;
+    }
+    .site-main section {
+        padding: 1.5rem;
+    }
+    .site-main h1 {
+        font-size: 2.2rem;
+    }
+    .site-main p {
+        font-size: 1.2rem;
+        line-height: 1.5;
+    }
+    .intro {
+        min-height: 70vh;
+    }
+    .sticky-header h1 {
+        font-size: 2.2rem;
+    }
+    .card {
+        max-width: 100%;
+    }
+    .card-back {
+        padding: 1.5rem;
+    }
+    .card-back span {
+        top: 1rem;
+        left: 1rem;
+    }
+    .ser_card_contain {
+        padding: 10px;
+    }
+    .ser_card {
+        height: auto;
+        min-height: 350px;
+        padding: 30px 15px;
+    }
+    .ser_card h1 {
+        font-size: 1.4rem;
+    }
+    .ser_card p {
+        font-size: 1.1rem;
+        line-height: 1.4;
+    }
+    #card1::before,
+    #card2::before,
+    #card3::before {
+        left: 25%;
+        width: 50%;
+    }
+    .track_img {
+        min-height: 300px;
+    }
+    .track_img img {
+        width: 70%;
+        height: 70%;
+    }
+    .tracking .track_para {
+        gap: 20px;
+    }
+    .Quotation .quo_para {
+        gap: 20px;
+    }
+}

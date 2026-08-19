@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Get_Quotation</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script src="https://kit.fontawesome.com/6d2e57e71f.js" crossorigin="anonymous"></script>
+        <style>
+            *{box-sizing: border-box;
+                  margin: 0;
+                   padding: 0;
+                background-color: black;
+                color: w;}
+              .main{
+                     width: 100%;
+                     min-height:100vh;
+                     display:grid;
+                     grid-template-columns:1fr ;
+                     grid-template-rows: 1fr ;
+                     grid-template-areas:   "box1"
+                                            "box2"
+                                            "box3";
+                     gap: 30px;
+                     padding: 20px;                       
+                     
+                    }
+               .progress_container{grid-area: box2;
+                 display: flex;
+                flex-direction: row ;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                background-color: white;
+                 }
+                .quotation_form{grid-area: box3;
+                width: 100%;}
+
+
+               .card{display: none;
+                      background:black;
+                       border-radius:10px;
+                       padding:25px;
+                       border:1px solid #ddd;
+                       }
+                #card6 label{
+                    color: white;
+                    font-size: 30px;
+                }       
+                      
+               .card.activeCard{display:block;}
+               .form_group{
+                          display:flex;
+                          flex-direction:column;
+                          margin-bottom:18px;
+                          font-size: 20px;
+                          font-weight: 200;
+                          color: white;
+                          
+                          }
+               
+                legend{font-size: 30px;
+                       font-weight: bold;
+                    color: white;
+                    }          
+
+               .form_group label{
+                           margin-bottom:6px;
+                           font-weight:600;}
+
+               .form_group input,
+               .form_group textarea,
+               .form_group select{
+                 width:100%;
+                 padding:10px;
+                 border:1px solid #ccc;
+                 border-radius:5px;
+                color: white;}
+
+
+              .head{text-align: center;
+                     grid-area: box1;
+                    color: white;}
+              .head_1{font-size:40px;}
+              .head_2{font-size:15px;}
+              ul{display: flex;
+                 margin-top: 30px;
+                 flex-direction: row;
+                 justify-content: space-between;
+                 align-items: flex-start;
+                 list-style: none;
+                  width: 100%;
+                  padding: 0;
+                  margin: 20px 0;}
+              ul li{
+                flex: 1;
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                justify-content: center;
+                margin: 0;
+                
+              }  
+              ul li .icon{
+                color: orangered;
+                font-size: 35px;
+                margin: 0px 30px;
+
+              } 
+              ul li .text{
+                font-size: 21px;
+                font-weight: 600;
+                color: orangered;
+
+              }
+              ul li .progress{
+                margin: 20px 0;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background-color: gray;
+                display: grid;
+                place-items: center;
+                color: white ;
+                position: relative;
+                cursor: pointer;
+              }
+              ul li .progress .fa-square-check{
+                display: none;
+              }
+              ul li .progress p{
+                font-size: 20px;
+                background: gray;
+                color: black;
+
+              }
+              .progress ::after{
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: 100%;
+                width: 135px;
+                height: 5px;
+                background-color: rgba(68, 68,68, 0.781);
+                transform: translateY(-50%);
+                
+              }
+              .one::after{
+                width: 0;
+                height: 0;
+              }
+              ul li .active{
+                background-color: orangered;
+                display: grid;
+                place-items:center;
+              }
+              li .active::after{
+                background-color: orangered;
+              }
+              ul li .active p{
+                display: none;
+              }
+              ul li .active .fa-square-check{
+                font-size: 21px;
+                display: flex;
+                color: white;
+                background-color: orangered;
+                border-radius: 50%;
+
+              }
+              .btn_group{
+                            display:flex;
+                            justify-content:space-between;
+                            margin-top:30px;}
+
+                .btn_group button{
+                            padding:12px 35px;
+                            font-size:18px;
+                            border:2px solid orangered;
+                            border-radius:10px;
+                            cursor:pointer;
+                            background:black;
+                            color:white;
+                            transition:.3s;}
+
+                .btn_group button:hover{
+                           background:orangered;
+                           color: black;}
+              
+              
+        </style>
+
+    </head>
+    <body>
+        <div class="main">
+          <div class="head">  
+            <p class="head_1">Safe<span style="color: red;">Track</span></p>
+            <p class="head_2">Fastdelivery | OptimumPrice | Safety</p>
+          </div>
+         <div class="progress_container">
+            <div class="progressbar">
+                <ul>
+                <li>
+                    <i class=" icon fa-solid fa-circle-user"></i>
+                    <div class=" progress one">
+                        <p>1</p>
+                        <i class="fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Customer Information</p>
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-truck"></i>
+                    <div class="  progress two">
+                        <p>2</p>
+                        <i class="fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Pickup Details</p>
+                </li>
+                 <li>
+                    <i class="icon fa-solid fa-people-carry-box"></i>
+                    <div class="progress three">
+                        <p>3</p>
+                        <i class=" fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Delivery Details</p>
+                </li>
+                 <li>
+                    <i class="icon fa-solid fa-cart-flatbed"></i>
+                    <div class="progress four">
+                        <p>4</p>
+                        <i class=" fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Shipment Information</p>
+                </li>
+                 <li>
+                    <i class="icon fa-solid fa-truck-medical"></i>
+                    <div class="progress five">
+                        <p>5</p>
+                        <i class="fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Transport Requirements</p>
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-screwdriver-wrench"></i>
+                    <div class="progress six">
+                        <p>6</p>
+                        <i class="fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Additional Services</p>
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-circle-info"></i>
+                    <div class="progress seven">
+                        <p>7</p>
+                        <i class="fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Additional Information</p>
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-arrows-to-dot"></i>
+                    <div class="progress eight">
+                        <p>8</p>
+                        <i class="fa-solid fa-square-check"></i>
+                    </div>
+                    <p class="text">Declaration </p>
+                </li>
+            </ul>
+            </div>
+          
+         </div>   
+            
+         <form class="quotation_form"
+         method="POST"
+         enctype="multipart/frorm-date">
+         { {% csrf_token %}}
+        <fieldset class="card  activeCard" id="card1">
+            <legend>Section 1: Customer Information</legend>
+            <div class="form_group">
+                <label for="customer_name">Customer Name <span>*</span></label>
+                <input type="text" id="customer_name" name="customer_name" required>
+            </div>
+
+            <div class="form_group">
+                <label for="company_name">Company Name</label>
+                <input type="text" id="company_name" name="company_name">
+            </div>
+
+            <div class="form_group">
+                <label for="email">Email Address <span>*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form_group">
+                <label for="mobile">Mobile Number <span>*</span></label>
+                <input type="tel" id="mobile" name="mobile" required>
+            </div>
+
+            <div class="form_group">
+                <label for="alt_mobile">Alternate Mobile Number</label>
+                <input type="tel" id="alt_mobile" name="alt_mobile">
+            </div>
+
+            <div class="form_group">
+                <label for="gst">GST Number</label>
+                <input type="text" id="gst" name="gst">
+            </div>
+            <div class="btn_group">
+               <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+        </fieldset>
+
+        
+        <fieldset class="card" id="card2">
+            <legend>Section 2: Pickup Details</legend>
+
+            <div class="form_group">
+                <label for="pickup_contact">Pickup Contact Person <span>*</span></label>
+                <input type="text" id="pickup_contact" name="pickup_contact" required>
+            </div>
+
+            <div class="form_group">
+                <label for="pickup_company">Pickup Company Name</label>
+                <input type="text" id="pickup_company" name="pickup_company">
+            </div>
+
+            <div class="form_group">
+                <label for="pickup_address">Pickup Address <span>*</span></label>
+                <textarea id="pickup_address" name="pickup_address" rows="3" required></textarea>
+            </div>
+
+            <div class="form_group">
+                <label for="pickup_city">City <span>*</span></label>
+                <input type="text" id="pickup_city" name="pickup_city" required>
+            </div>
+
+            <div class="form_group">
+                <label for="pickup_state">State <span>*</span></label>
+                <input type="text" id="pickup_state" name="pickup_state" required>
+            </div>
+
+            <div class="form_group">
+                <label for="pickup_pin">PIN Code <span>*</span></label>
+                <input type="text" id="pickup_pin" name="pickup_pin" required>
+            </div>
+            <div class="btn_group">
+                <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="card" id="card3">
+            <legend>Section 3: Delivery Details</legend>
+
+            <div class="form_group">
+                <label for="delivery_contact">Delivery Contact Person <span>*</span></label>
+                <input type="text" id="delivery_contact" name="delivery_contact" required>
+            </div>
+
+            <div class="form_group">
+                <label for="delivery_company">Delivery Company Name</label>
+                <input type="text" id="delivery_company" name="delivery_company">
+            </div>
+
+            <div class="form_group">
+                <label for="delivery_address">Delivery Address <span>*</span></label>
+                <textarea id="delivery_address" name="delivery_address" rows="3" required></textarea>
+            </div>
+
+            <div class="form_group">
+                <label for="delivery_city">City <span>*</span></label>
+                <input type="text" id="delivery_city" name="delivery_city" required>
+            </div>
+
+            <div class="form_group">
+                <label for="delivery_state">State <span>*</span></label>
+                <input type="text" id="delivery_state" name="delivery_state" required>
+            </div>
+
+            <div class="form_group">
+                <label for="delivery_pin">PIN Code <span>*</span></label>
+                <input type="text" id="delivery_pin" name="delivery_pin" required>
+            </div>
+            <div class="btn_group">
+                <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="card" id="card4">
+            <legend>Section 4: Shipment Information</legend>
+
+            <div class="form_group">
+                <label for="goods_type">Type of Goods <span>*</span></label>
+                <input type="text" id="goods_type" name="goods_type" required>
+            </div>
+
+            <div class="form_group">
+                <label for="goods_description">Goods Description <span>*</span></label>
+                <textarea id="goods_description" name="goods_description" rows="3" required></textarea>
+            </div>
+
+            <div class="form_group">
+                <label for="packages">Number of Packages <span>*</span></label>
+                <input type="number" id="packages" name="packages" required>
+            </div>
+
+            <div class="form_group">
+                <label for="package_type">Package Type</label>
+                <select id="package_type" name="package_type">
+                    <option value="">Select</option>
+                    <option>Box</option>
+                    <option>Carton</option>
+                    <option>Pallet</option>
+                    <option>Drum</option>
+                    <option>Bag</option>
+                    <option>Crate</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form_group">
+                <label for="weight">Total Weight (kg) <span>*</span></label>
+                <input type="number" id="weight" name="weight" step="0.01" required>
+            </div>
+
+            <div class="form_group">
+                <label for="dimensions">Dimensions (L × W × H)</label>
+                <input type="text" id="dimensions" name="dimensions">
+            </div>
+
+            <div class="form_group">
+                <label for="declared_value">Declared Value</label>
+                <input type="number" id="declared_value" name="declared_value">
+            </div>
+            <div class="btn_group">
+                <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="card" id="card5">
+            <legend>Section 5: Transport Requirements</legend>
+            <div class="form_group">
+                <label>Transport Mode</label>
+                <label><input type="radio" name="transport_mode" value="Road"> Road</label>
+                <label><input type="radio" name="transport_mode" value="Air"> Air</label>
+                <label><input type="radio" name="transport_mode" value="Rail"> Rail</label>
+                <label><input type="radio" name="transport_mode" value="Sea"> Sea</label>
+            </div>
+            <div class="form_group">
+                <label>Service Type</label>
+                <label><input type="radio" name="service_type" value="Express"> Express</label>
+                <label><input type="radio" name="service_type" value="Standard"> Standard</label>
+                <label><input type="radio" name="service_type" value="Economy"> Economy</label>
+            </div>
+            <div class="form_group">
+                <label for="pickup_date">Pickup Date <span>*</span></label>
+                <input type="date" id="pickup_date" name="pickup_date" required>
+            </div>
+            <div class="form_group">
+                <label for="delivery_date">Preferred Delivery Date</label>
+                <input type="date" id="delivery_date" name="delivery_date">
+            </div>
+            <div class="btn_group">
+                <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+        </fieldset>
+        <fieldset class="card" id="card6">
+            <legend>Section 6: Additional Services</legend>
+            <label><input type="checkbox" name="packaging" value="Packaging"> Packaging Required</label><br>
+            <label><input type="checkbox" name="loading" value="Loading"> Loading Required</label><br>
+            <label><input type="checkbox" name="unloading" value="Unloading"> Unloading Required</label><br>
+            <label><input type="checkbox" name="insurence" value="Insurance"> Insurance Required</label><br>
+            <label><input type="checkbox" name="fragile" value="Fragile"> Fragile Goods</label><br>
+            <label><input type="checkbox" name="temperature_controlled" value="Temperature"> Temperature-Controlled Transport</label>
+            <div class="btn_group">
+                <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+        </fieldset>
+
+        <fieldset class="card" id="card7">
+            <legend>Section 7: Additional Information</legend>
+            <div class="form_group">
+                <label for="notes">Special Instructions / Notes</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+            </div>
+            <div class="form_group">
+                <label for="document">Upload Supporting Document</label>
+                <input type="file" id="document" name="document">
+               <div class="btn_group">
+                <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                <button type="button" class="next" onclick="nextCard(1)">Next</button>
+            </div>
+            </div>
+        </fieldset>
+        <fieldset class="card" id="card8">
+            <legend>Section 8: Declaration </legend>
+            <label>
+                <input type="checkbox" name="confirm" required>
+                I confirm that all the information provided is accurate.
+            </label>
+            <br><br>
+            <label>
+                <input type="checkbox" name="terms" required>
+                I agree to the Terms & Conditions and Privacy Policy.
+            </label>
+            
+            <div class="btn_group">
+                 <button type="button" class="previous" onclick="prevCard(-1)">Previous</button>
+                 <button type="submit">Request Quotation</button>
+            </div>
+        </fieldset>
+
+         </form>
+    
+    
+        </div>
+
+
+
+    
+    
+    
+                
+    
+    <script>
+         let cardIndex = 1;
+         cardShow(cardIndex);
+         function nextCard(n){cardShow(cardIndex += n);}
+         function prevCard(n){cardShow(cardIndex += n);}
+          function cardShow(n){
+                    let cards = document.querySelectorAll(".card");
+                    let progress = document.querySelectorAll(".progress");
+                    if(n > cards.length){
+                           cardIndex = cards.length;}
+                    if(n < 1){cardIndex = 1;}
+                    cards.forEach(card => {
+                        card.classList.remove("activeCard");});
+                    cards[cardIndex - 1].classList.add("activeCard");
+
+                     progress.forEach(item => {
+                        item.classList.remove("active");});
+                     for(let i = 0; i < cardIndex; i++){
+                         if(progress[i]){
+                               progress[i].classList.add("active");}
+                            }
+                     window.scrollTo({
+                        top:0,
+                        behavior:"smooth"});
+                    }
+    </script>
+        
+                
+            
+        
+ 
+    </body>
+    <footer>
+
+    </footer>
+    
+</html>

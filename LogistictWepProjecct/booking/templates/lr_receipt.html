@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+LR Receipt
+{% endblock  %}
+{% block extra_css %}
+<link rel="stylesheet"href="{% static 'css/lrreceipt.css' %}">    
+{% endblock%}
+
+{% block content %}
+    <h1>Lorry Receipt</h1>
+    <hr>
+    <h2>LR Number: {{ lr.lr_number }}</h2>
+    <p>
+        <strong>Booking Date:</strong>
+        {{ lr.booking_date }}
+    </p>
+    <p>
+        <strong>Status:</strong>
+        {{ lr.status }}
+    </p>
+    <hr>
+    <h3>Sender Information</h3>
+    <p>
+        <strong>Name:</strong>
+        {{ lr.sender_name }}
+    </p>
+    <p>
+        <strong>Mobile:</strong>
+        {{ lr.sender_mobile }}
+    </p>
+    <p>
+        <strong>Address:</strong>
+        {{ lr.sender_address }}
+    </p>
+    <hr>
+    <h3>Receiver Information</h3>
+    <p>
+        <strong>Name:</strong>
+        {{ lr.receiver_name }}
+    </p>
+    <p>
+        <strong>Mobile:</strong>
+        {{ lr.receiver_mobile }}
+    </p>
+    <p>
+        <strong>Address:</strong>
+        {{ lr.receiver_address }}
+    </p>
+    <hr>
+    <h3>Route</h3>
+    <p>
+        <strong>From:</strong>
+        {{ lr.from_city }}
+    </p>
+    <p>
+        <strong>To:</strong>
+        {{ lr.to_city }}
+    </p>
+    <hr>
+    <h3>Shipment Items</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Weight (Kg)</th>
+                <th>Rate</th>
+                <th>Charge</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lr.items.all %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ item.item_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.weight }}</td>
+                <td>₹ {{ item.rate }}</td>
+                <td>₹ {{ item.charge }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No shipment items found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+    <h3>Verification</h3>
+    <p>
+        <strong>Verification Code:</strong>
+        {{ lr.verification_code }}
+    </p>
+    {% if lr.qr_code %}
+        <img src="{{ lr.qr_code.url }}" width="180" alt="LR QR Code">
+    {% endif %}
+    <br><br>
+    <buttontype="button" onclick="window.print()">Print LR</button>
+
+{% endblock  %}
+{% block extra_js %}
+
+{% endblock  %}

@@ -1,0 +1,470 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge">
+    <title>Website with Login & Registration</title>
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/sign_in_up.css' %}"
+    >
+    <!-- Boxicons -->
+    <link
+        href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet"
+    >
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="#">
+                Home
+            </a>
+            <a href="#">
+                About
+            </a>
+            <a href="#">
+                Services
+            </a>
+            <a href="#">
+                Contact
+            </a>
+        </nav>
+        <form
+            action="#"
+            class="search-bar"
+        >
+            <input
+                type="text"
+                placeholder="Search..."
+            >
+            <button type="submit">
+                <i class="bx bx-search"></i>
+            </button>
+        </form>
+    </header>
+    <div class="background"></div>
+    <div class="container">
+        <div class="content">
+            <h2 class="logo">
+                <i class="bx bxl-firebase"></i>
+                SafeTrack
+            </h2>
+            <div class="text-sci">
+                <h2>
+                    Welcome!
+                    <br>
+                    <span>
+                        Smarter Way of Moving Goods.
+                    </span>
+                </h2>
+                <p>
+                    Reliable logistics solutions designed to keep your business moving, wherever your shipment needs to go
+                </p>
+                <div class="social-icons">
+                    <a href="#">
+                        <i class="bx bxl-linkedin"></i>
+                    </a>
+                    <a href="#">
+                        <i class="bx bxl-facebook"></i>
+                    </a>
+                    <a href="#">
+                        <i class="bx bxl-instagram"></i>
+                    </a>
+                    <a href="#">
+                        <i class="bx bxl-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- =========================
+             LOGIN / REGISTER
+        ========================== -->
+
+        <div class="logreg-box">
+
+
+            <!-- =========================
+                 LOGIN
+            ========================== -->
+
+            <div class="form-box login">
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <!-- Tell view this is LOGIN -->
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="login"
+                    >
+
+
+                    <h2>
+                        Sign In
+                    </h2>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="input-box">
+
+
+                        <span class="icon">
+
+                            <i class="bx bxs-envelope"></i>
+
+                        </span>
+
+
+                        {{ login_form.email }}
+
+
+                        <label>
+                            Email
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-box">
+
+
+                        <span class="icon">
+
+                            <i class="bx bxs-lock-alt"></i>
+
+                        </span>
+
+
+                        {{ login_form.password }}
+
+
+                        <label>
+                            Password
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- REMEMBER / FORGOT -->
+
+                    <div class="remember-forgot">
+
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                        <a href="#">
+                            Forgot password?
+                        </a>
+
+
+                    </div>
+
+
+
+                    <!-- LOGIN ERRORS -->
+
+                    {% if login_form.errors %}
+
+                        <div class="form-errors">
+
+                            {{ login_form.errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn"
+                    >
+
+                        Sign In
+
+                    </button>
+
+
+
+                    <!-- REGISTER LINK -->
+
+                    <div class="login-register">
+
+                        <p>
+
+                            Don't have an account?
+
+                            <a
+                                href="#"
+                                class="register-link"
+                            >
+
+                                Sign up
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 REGISTER
+            ========================== -->
+
+            <div class="form-box register">
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <!-- Tell view this is REGISTER -->
+
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="register"
+                    >
+
+
+                    <h2>
+                        Sign Up
+                    </h2>
+
+
+
+                    <!-- NAME -->
+
+                    <div class="input-box">
+
+
+                        <span class="icon">
+
+                            <i class="bx bxs-user"></i>
+
+                        </span>
+
+
+                        {{ register_form.first_name }}
+
+
+                        <label>
+                            Name
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="input-box">
+
+
+                        <span class="icon">
+
+                            <i class="bx bxs-envelope"></i>
+
+                        </span>
+
+
+                        {{ register_form.email }}
+
+
+                        <label>
+                            Email
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-box">
+
+
+                        <span class="icon">
+
+                            <i class="bx bxs-lock-alt"></i>
+
+                        </span>
+
+
+                        {{ register_form.password }}
+
+
+                        <label>
+                            Password
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="input-box">
+
+
+                        <span class="icon">
+
+                            <i class="bx bxs-lock-alt"></i>
+
+                        </span>
+
+
+                        {{ register_form.password_confirm }}
+
+
+                        <label>
+                            Confirm Password
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- TERMS -->
+
+                    <div class="remember-forgot">
+
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="terms"
+                                required
+                            >
+
+                            I agree to the terms & conditions
+
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- REGISTER ERRORS -->
+
+                    {% if register_form.errors %}
+
+                        <div class="form-errors">
+
+                            {{ register_form.errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    <!-- REGISTER BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="btn"
+                    >
+
+                        Sign Up
+
+                    </button>
+
+
+
+                    <!-- LOGIN LINK -->
+
+                    <div class="login-register">
+
+                        <p>
+
+                            Already have an account?
+
+                            <a
+                                href="#"
+                                class="login-link"
+                            >
+
+                                Login
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script
+        src="{% static 'js/sign_in_up.js' %}">
+    </script>
+
+
+</body>
+
+</html>

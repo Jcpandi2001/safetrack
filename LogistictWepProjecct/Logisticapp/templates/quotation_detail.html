@@ -1,0 +1,884 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Quotation Details
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    .quotation-detail-page {
+        min-height: calc(100vh - 80px);
+        padding: 40px;
+        background: #0f0f0f;
+        color: white;
+    }
+
+
+    .quotation-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+
+    .page-header h1 {
+        margin-bottom: 10px;
+    }
+
+
+    .quotation-number {
+        color: #359381;
+        font-weight: 700;
+    }
+
+
+    .status {
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 20px;
+        background: #123d35;
+        color: #55d6ba;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+
+    .card {
+        background: #181818;
+        border: 1px solid #333;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 25px;
+    }
+
+
+    .card h2 {
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+
+    .section-title {
+        color: #359381;
+        font-size: 17px;
+        font-weight: 700;
+        border-bottom: 1px solid #333;
+        padding-bottom: 8px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+    }
+
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 30px;
+    }
+
+
+    .detail-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 10px;
+    }
+
+
+    .label {
+        color: #999;
+        font-weight: 600;
+    }
+
+
+    .value {
+        color: white;
+        word-break: break-word;
+    }
+
+
+    .services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+
+    .service {
+        padding: 7px 12px;
+        border: 1px solid #444;
+        border-radius: 20px;
+        background: #242424;
+        font-size: 13px;
+    }
+
+
+    .charges-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+
+    .charges-table th,
+    .charges-table td {
+        padding: 13px;
+        border-bottom: 1px solid #333;
+        text-align: left;
+    }
+
+
+    .charges-table th {
+        color: #999;
+    }
+
+
+    .charges-table td:last-child,
+    .charges-table th:last-child {
+        text-align: right;
+    }
+
+
+    .total-row td {
+        font-size: 20px;
+        font-weight: 700;
+        color: #359381;
+        border-top: 2px solid #444;
+    }
+
+
+    .remarks {
+        background: #101010;
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 15px;
+        line-height: 1.6;
+    }
+
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 25px;
+        text-decoration: none;
+        color: #359381;
+        font-weight: 600;
+    }
+
+
+    @media (max-width: 800px) {
+
+        .quotation-detail-page {
+            padding: 20px;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-row {
+            grid-template-columns: 1fr;
+            gap: 3px;
+        }
+
+        .charges-table {
+            min-width: 600px;
+        }
+
+        .card {
+            overflow-x: auto;
+        }
+    }
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="quotation-detail-page">
+
+    <div class="quotation-container">
+
+
+        <a
+            href="{% url 'quotation_list' %}"
+            class="back-btn"
+        >
+            ← Back to Quotations
+        </a>
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                Quotation Details
+            </h1>
+
+            <p>
+                Quotation Number:
+                <span class="quotation-number">
+                    {{ quotation.quotation_number }}
+                </span>
+            </p>
+
+            <p>
+                Status:
+
+                <span class="status">
+                    {{ quotation.status }}
+                </span>
+            </p>
+
+        </div>
+
+
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div class="card">
+
+            <h2>
+                Customer Information
+            </h2>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Name
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.customer_name }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Company
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.company_name|default:"-" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Email
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.email }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Mobile
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.mobile }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        GST
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.gst|default:"-" }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PICKUP -->
+
+        <div class="card">
+
+            <h2>
+                Pickup Details
+            </h2>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Contact
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_contact }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Company
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_company|default:"-" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Address
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_address }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        City
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_city }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        State
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_state }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        PIN
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_pin }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DELIVERY -->
+
+        <div class="card">
+
+            <h2>
+                Delivery Details
+            </h2>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Contact
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_contact }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Company
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_company|default:"-" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Address
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_address }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        City
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_city }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        State
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_state }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        PIN
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_pin }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SHIPMENT -->
+
+        <div class="card">
+
+            <h2>
+                Shipment Details
+            </h2>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Goods Type
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.goods_type }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Packages
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.packages }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Package Type
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.package_type|default:"-" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Weight
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.weight }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Dimensions
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.dimensions|default:"-" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Declared Value
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.declared_value|default:"-" }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Transport
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.transport_mode }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Service
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.service_type }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Pickup Date
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.pickup_date }}
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="label">
+                        Delivery Date
+                    </div>
+
+                    <div class="value">
+                        {{ quotation.delivery_date|default:"-" }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                Description
+            </div>
+
+            <div class="value">
+                {{ quotation.goods_description }}
+            </div>
+
+        </div>
+
+
+
+        <!-- REQUESTED SERVICES -->
+
+        <div class="card">
+
+            <h2>
+                Requested Services
+            </h2>
+
+
+            <div class="services">
+
+                {% if quotation.packaging %}
+                    <span class="service">
+                        Packaging
+                    </span>
+                {% endif %}
+
+
+                {% if quotation.loading %}
+                    <span class="service">
+                        Loading
+                    </span>
+                {% endif %}
+
+
+                {% if quotation.unloading %}
+                    <span class="service">
+                        Unloading
+                    </span>
+                {% endif %}
+
+
+                {% if quotation.insurance %}
+                    <span class="service">
+                        Insurance
+                    </span>
+                {% endif %}
+
+
+                {% if quotation.fragile %}
+                    <span class="service">
+                        Fragile
+                    </span>
+                {% endif %}
+
+
+                {% if quotation.temperature_controlled %}
+                    <span class="service">
+                        Temperature Controlled
+                    </span>
+                {% endif %}
+
+
+                {% if not quotation.packaging and not quotation.loading and not quotation.unloading and not quotation.insurance and not quotation.fragile and not quotation.temperature_controlled %}
+
+                    <span class="service">
+                        No additional services
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RESPONSE -->
+
+        {% if response %}
+
+        <div class="card">
+
+            <h2>
+                Quotation Response
+            </h2>
+
+
+            <table class="charges-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Charge
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+                        <td>Freight</td>
+                        <td>₹{{ response.freight_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Packaging</td>
+                        <td>₹{{ response.packaging_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Loading</td>
+                        <td>₹{{ response.loading_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Unloading</td>
+                        <td>₹{{ response.unloading_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Insurance</td>
+                        <td>₹{{ response.insurance_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Fragile</td>
+                        <td>₹{{ response.fragile_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Temperature Control</td>
+                        <td>₹{{ response.temperature_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Other</td>
+                        <td>₹{{ response.other_charge }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Discount</td>
+                        <td>- ₹{{ response.discount }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Tax ({{ response.tax_percentage }}%)
+                        </td>
+
+                        <td>
+                            ₹{{ response.tax_amount }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Subtotal
+                        </td>
+
+                        <td>
+                            ₹{{ response.subtotal }}
+                        </td>
+                    </tr>
+
+                    <tr class="total-row">
+
+                        <td>
+                            TOTAL
+                        </td>
+
+                        <td>
+                            ₹{{ response.total_amount }}
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+
+
+            {% if response.valid_until %}
+
+            <div class="section-title">
+                Valid Until
+            </div>
+
+            <div class="value">
+                {{ response.valid_until }}
+            </div>
+
+            {% endif %}
+
+
+
+            {% if response.remarks %}
+
+            <div class="section-title">
+                Remarks
+            </div>
+
+            <div class="remarks">
+                {{ response.remarks }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
